@@ -37,11 +37,48 @@ The security of RSA relies on the difficulty of factoring large numbers; thus, c
 
 ## Program:
 
+```
+#include <stdio.h>
 
+int main()
+{
+    int p = 3, q = 11;
+    int n, phi, e = 3, d = 1;
+    int message = 7;
+    int cipher = 1, decrypted = 1;
+    int i;
+
+    n = p * q;
+    phi = (p - 1) * (q - 1);
+
+    while ((d * e) % phi != 1)
+    {
+        d++;
+    }
+
+    printf("Public Key: %d %d\n", e, n);
+    printf("Private Key: %d %d\n", d, n);
+
+    // Encryption
+    for (i = 0; i < e; i++)
+        cipher = (cipher * message) % n;
+
+    printf("Encrypted Message: %d\n", cipher);
+
+    // Decryption
+    for (i = 0; i < d; i++)
+        decrypted = (decrypted * cipher) % n;
+
+    printf("Decrypted Message: %d\n", decrypted);
+
+    return 0;
+}
+```
 
 
 ## Output:
 
+<img width="760" height="378" alt="image" src="https://github.com/user-attachments/assets/d4a06fd0-6e49-4737-8013-dff2b88cc662" />
 
 
 ## Result:
